@@ -1,0 +1,32 @@
+{
+  "name": "ascendia-platform",
+  "private": true,
+  "packageManager": "pnpm@10.6.3",
+  "engines": {
+    "node": "22.14.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+    "dev:bot": "pnpm --filter telegram-bot dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "verify": "bash scripts/verify-toolchain.sh && node scripts/verify-env.mjs && node scripts/healthcheck.mjs",
+    "verify:aws": "bash scripts/aws/verify-aws.sh",
+    "verify:schemas": "node scripts/json/validate-schemas.mjs",
+    "prepare": "husky install && bash scripts/setup-git-hooks.sh"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.0",
+    "@commitlint/config-conventional": "^19.8.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0",
+    "prettier": "^3.5.3",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.3"
+  }
+}

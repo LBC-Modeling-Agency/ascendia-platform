@@ -1,0 +1,71 @@
+{
+  "name": "Ascendia Backend",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "../.."
+  },
+  "remoteUser": "node",
+  "workspaceFolder": "/workspaces/ascendia-platform",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "forwardPorts": [3001, 3002, 9229],
+  "portsAttributes": {
+    "3001": {
+      "label": "api",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    },
+    "3002": {
+      "label": "telegram-bot",
+      "onAutoForward": "silent",
+      "visibility": "private"
+    },
+    "9229": {
+      "label": "node-debug",
+      "onAutoForward": "ignore",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "bash scripts/bootstrap.sh",
+  "postStartCommand": "bash scripts/verify-toolchain.sh && node scripts/verify-env.mjs api && bash scripts/aws/verify-aws.sh",
+  "updateContentCommand": "pnpm install --frozen-lockfile",
+  "secrets": {
+    "AWS_ACCESS_KEY_ID": {
+      "description": "Sandbox AWS access key only"
+    },
+    "AWS_SECRET_ACCESS_KEY": {
+      "description": "Sandbox AWS secret only"
+    },
+    "AWS_SESSION_TOKEN": {
+      "description": "Optional temporary sandbox session token"
+    },
+    "AWS_REGION": {
+      "description": "Default AWS region"
+    },
+    "TELEGRAM_BOT_TOKEN_DEV": {
+      "description": "Development Telegram bot token only"
+    },
+    "IDENFY_API_KEY_DEV": {
+      "description": "Development iDenfy API key only"
+    },
+    "STRIPE_SECRET_KEY_DEV": {
+      "description": "Development Stripe secret key only"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "eamodio.gitlens",
+        "github.vscode-github-actions"
+      ]
+    }
+  }
+}

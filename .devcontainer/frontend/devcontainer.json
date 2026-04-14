@@ -1,0 +1,45 @@
+{
+  "name": "Ascendia Frontend",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "../.."
+  },
+  "remoteUser": "node",
+  "workspaceFolder": "/workspaces/ascendia-platform",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "web",
+      "onAutoForward": "openPreview",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "bash scripts/bootstrap.sh",
+  "postStartCommand": "bash scripts/verify-toolchain.sh && node scripts/verify-env.mjs web",
+  "updateContentCommand": "pnpm install --frozen-lockfile",
+  "secrets": {
+    "VERCEL_TOKEN": {
+      "description": "Personal Vercel token for preview workflows"
+    },
+    "TELEGRAM_BOT_TOKEN_DEV": {
+      "description": "Optional Telegram token for frontend testing"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  }
+}

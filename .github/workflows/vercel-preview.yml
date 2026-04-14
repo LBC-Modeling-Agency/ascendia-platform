@@ -1,0 +1,23 @@
+name: Vercel Preview
+
+on:
+  pull_request:
+    branches: [main, dev, staging]
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 10.6.3
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Deploy to Vercel Preview
+        run: vercel deploy --token=${{ secrets.VERCEL_TOKEN }}

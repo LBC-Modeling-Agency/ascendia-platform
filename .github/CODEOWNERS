@@ -1,0 +1,51 @@
+# Default
+* @your-org/platform-admins
+
+# Frontend
+/apps/web/** @your-org/frontend
+/packages/ui/** @your-org/frontend
+
+# Backend domains
+/apps/api/** @your-org/backend
+/apps/telegram-bot/** @your-org/backend
+
+# Domain-specific sensitive areas
+/apps/api/src/fintech/** @your-org/backend @your-org/platform-admins
+/apps/api/src/aws/** @your-org/backend @your-org/platform-admins
+/apps/api/src/logging/** @your-org/platform-admins
+/apps/api/src/env/** @your-org/platform-admins
+
+# Booking domain
+/apps/api/src/booking/** @your-org/backend
+/apps/web/src/booking/** @your-org/frontend
+
+# Telegram WebApp domain
+/apps/api/src/telegram-webapp/** @your-org/backend
+/apps/web/src/telegram-webapp/** @your-org/frontend
+/apps/telegram-bot/src/webapp-launch/** @your-org/backend
+
+# Shared packages
+/packages/shared-types/** @your-org/backend @your-org/frontend
+/packages/config/** @your-org/platform-admins
+/packages/logging/** @your-org/platform-admins
+/packages/aws-core/** @your-org/backend @your-org/platform-admins
+/packages/booking-core/** @your-org/backend
+/packages/fintech-core/** @your-org/backend @your-org/platform-admins
+/packages/telegram-core/** @your-org/backend
+/packages/repositories/** @your-org/backend @your-org/platform-admins
+/packages/eslint-config/** @your-org/platform-admins
+/packages/tsconfig/** @your-org/platform-admins
+
+# Infrastructure and deployment
+/infra/aws/** @your-org/platform-admins
+/infra/vercel/** @your-org/platform-admins
+/.github/workflows/** @your-org/platform-admins
+/.devcontainer/** @your-org/platform-admins
+/scripts/** @your-org/platform-admins
+/config/env/** @your-org/platform-admins
+/config/json/** @your-org/backend @your-org/frontend
+
+# Top-level governance
+/package.json @your-org/platform-admins
+/pnpm-workspace.yaml @your-org/platform-admins
+/turbo.json @your-org/platform-admins
