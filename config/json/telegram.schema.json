@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Telegram",
+  "type": "object",
+  "required": ["id", "chatId", "type"],
+  "properties": {
+    "id": { "type": "string" },
+    "chatId": { "type": "string" },
+    "type": { "type": "string", "enum": ["message", "callback", "webapp"] }
+  }
+}

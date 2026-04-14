@@ -1,0 +1,2 @@
+// @ascendia/config placeholder
+export {};

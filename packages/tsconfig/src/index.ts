@@ -1,0 +1,2 @@
+// @ascendia/tsconfig placeholder
+export {};

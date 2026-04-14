@@ -1,0 +1,2 @@
+// @ascendia/logging placeholder
+export {};
