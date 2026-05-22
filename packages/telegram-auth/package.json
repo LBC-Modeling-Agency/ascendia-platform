@@ -1,0 +1,1 @@
+{"name":"@ascendia/telegram-auth","version":"0.0.1","description":"Telegram WebApp authentication and initData validation","main":"src/index.ts","types":"src/index.ts","scripts":{"build":"tsc","test":"jest"},"dependencies":{"crypto":"*"},"devDependencies":{"typescript":"^5.0.0"}}

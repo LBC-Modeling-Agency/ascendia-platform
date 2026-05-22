@@ -1,11 +1,9 @@
 name: CI
-
 on:
   push:
-    branches: [main, dev, staging]
+    branches: [main, staging, production]
   pull_request:
-    branches: [main, dev, staging]
-
+    branches: [main, staging, production]
 jobs:
   ci:
     runs-on: ubuntu-latest
@@ -18,6 +16,13 @@ jobs:
         with:
           version: 10.6.3
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
+      - name: Lint
+        run: pnpm lint
+      - name: TypeScript check
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+      - name: Build validation
+        run: pnpm build
+      - name: Dependency audit
+        run: pnpm audit --audit-level=high || true

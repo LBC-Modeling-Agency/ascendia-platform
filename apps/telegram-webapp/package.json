@@ -1,0 +1,1 @@
+{"name":"@ascendia/telegram-webapp","version":"0.0.1","description":"Ascendia Telegram Mini App","scripts":{"dev":"next dev","build":"next build","start":"next start"},"dependencies":{"@ascendia/telegram-auth":"workspace:*","@ascendia/telegram-sdk":"workspace:*","next":"^14.0.0","react":"^18.0.0","react-dom":"^18.0.0"}}
